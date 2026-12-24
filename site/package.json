@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Creative play — story dice, writing-prompt roller, would-you-rather, this-or-that. AI-expandable, shareable, 100% client-side.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "engines": {
     "node": ">=20.0.0"
   },

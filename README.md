@@ -2,7 +2,7 @@
 
 > Creative play — roll story dice, spin writing prompts, play would-you-rather and this-or-that. AI-expandable, shareable, 100% client-side.
 
-[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/chirag127/oriz-story-dice?style=social)](https://github.com/chirag127/oriz-story-dice/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/chirag127/oriz-story-dice)](https://github.com/chirag127/oriz-story-dice/commits/main)
 [![Deploy](https://github.com/chirag127/oriz-story-dice/actions/workflows/deploy.yml/badge.svg)](https://github.com/chirag127/oriz-story-dice/actions/workflows/deploy.yml)
@@ -122,7 +122,7 @@ Issues and PRs welcome. Keep changes client-side, accessible (keyboard + reduced
 
 ## License
 
-[AGPL-3.0-or-later](./LICENSE) © Chirag Singhal
+[MIT](./LICENSE) © Chirag Singhal
 
 ## Author
 

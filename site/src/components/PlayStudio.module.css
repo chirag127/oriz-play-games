@@ -62,7 +62,8 @@
 @media (prefers-reduced-motion: reduce) {
   .dieRolling,
   .dieSettled,
-  .cardOut {
+  .cardOut,
+  .spinner {
     animation: none;
   }
 }

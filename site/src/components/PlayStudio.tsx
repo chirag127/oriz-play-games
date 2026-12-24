@@ -46,7 +46,9 @@ export default function PlayStudio() {
     items: [],
     theme: '',
   })
-  const abortRef = useRef<AbortController | null>(null)
+  const expandAbortRef = useRef<AbortController | null>(null)
+  const packAbortRef = useRef<AbortController | null>(null)
+  const rollTimerRef = useRef<number | null>(null)
 
   // Hydrate a shared roll from the URL hash.
   useEffect(() => {
@@ -60,11 +62,14 @@ export default function PlayStudio() {
 
   const rollNow = useCallback(
     (m: Mode = mode, n = dieCount) => {
+      expandAbortRef.current?.abort()
+      if (rollTimerRef.current !== null) window.clearTimeout(rollTimerRef.current)
       setAi({ status: 'idle', text: '' })
       setRolling(true)
       const r = doRoll(m, n)
       // Let the tumble animation play, then settle.
-      window.setTimeout(() => {
+      rollTimerRef.current = window.setTimeout(() => {
+        rollTimerRef.current = null
         setCurrent(r)
         setHistory((h) => [r, ...h].slice(0, 12))
         setRolling(false)
@@ -78,6 +83,10 @@ export default function PlayStudio() {
   )
 
   const switchMode = (m: Mode) => {
+    expandAbortRef.current?.abort()
+    if (rollTimerRef.current !== null) window.clearTimeout(rollTimerRef.current)
+    rollTimerRef.current = null
+    setRolling(false)
     setMode(m)
     setCurrent(null)
     setAi({ status: 'idle', text: '' })
@@ -99,13 +108,14 @@ export default function PlayStudio() {
   }
 
   const expand = async () => {
-    if (!current) return
-    abortRef.current?.abort()
+    if (!current || rolling) return
+    expandAbortRef.current?.abort()
     const ac = new AbortController()
-    abortRef.current = ac
+    expandAbortRef.current = ac
     setAi({ status: 'thinking', text: '' })
     try {
       const { expandRoll } = await import('../lib/ai')
+      if (ac.signal.aborted) return
       const out = await expandRoll(current, ac.signal)
       if (!ac.signal.aborted) setAi({ status: 'done', text: out })
     } catch (e) {
@@ -115,12 +125,13 @@ export default function PlayStudio() {
   }
 
   const makePack = async (theme: string) => {
-    abortRef.current?.abort()
+    packAbortRef.current?.abort()
     const ac = new AbortController()
-    abortRef.current = ac
+    packAbortRef.current = ac
     setPack((p) => ({ ...p, status: 'thinking', theme }))
     try {
       const { generatePack } = await import('../lib/ai')
+      if (ac.signal.aborted) return
       const items = await generatePack(theme, ac.signal)
       if (!ac.signal.aborted) setPack({ status: 'done', items, theme })
     } catch (e) {
@@ -129,7 +140,11 @@ export default function PlayStudio() {
     }
   }
 
-  useEffect(() => () => abortRef.current?.abort(), [])
+  useEffect(() => () => {
+    expandAbortRef.current?.abort()
+    packAbortRef.current?.abort()
+    if (rollTimerRef.current !== null) window.clearTimeout(rollTimerRef.current)
+  }, [])
 
   const modeMeta = useMemo(() => MODES.find((x) => x.id === mode) ?? MODES[0], [mode])
 
@@ -263,7 +278,7 @@ export default function PlayStudio() {
                       variant="secondary"
                       className="rounded-full px-4 font-semibold"
                       onClick={expand}
-                      disabled={ai.status === 'thinking'}
+                      disabled={rolling || ai.status === 'thinking'}
                     >
                       {ai.status === 'thinking' ? 'Thinking…' : '✦ Expand with AI'}
                     </Button>
