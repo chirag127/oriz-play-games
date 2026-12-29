@@ -1,5 +1,6 @@
-@import '@chirag127/oriz-design/globals.css';
-@import '@chirag127/oriz-shell/shell.css';
+@import '@chirag127/oriz-theme/globals.css';
+@import '@chirag127/oriz-theme/shell.css';
+@import '@chirag127/oriz-astro/sources.css';
 
 /* Keep the studio's grid and generated text contained at narrow widths. */
 #play {
@@ -18,6 +19,12 @@
 
 #play :where([data-slot='card'], [data-slot='card-content'], [data-slot='tabs'], [data-slot='tabs-content'], [data-slot='input']) {
   min-width: 0;
+}
+
+/* Keep secondary actions and the range control usable by touch. */
+#play :is(button, input) {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
 }
 
 /* The range control intentionally has no shadow ring; retain keyboard focus. */

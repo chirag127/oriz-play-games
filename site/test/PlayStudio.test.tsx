@@ -5,13 +5,13 @@ import PlayStudio from '../src/components/PlayStudio'
 import { encodeRoll } from '../src/lib/roll'
 
 // Isolate the studio state machine from the separately owned shell package.
-vi.mock('@chirag127/oriz-shell/ui/alert', () => ({ Alert: Box, AlertDescription: Box }))
-vi.mock('@chirag127/oriz-shell/ui/badge', () => ({ Badge: Box }))
-vi.mock('@chirag127/oriz-shell/ui/button', () => ({ Button: ({ variant, size, ...props }: ComponentProps<'button'> & { variant?: string; size?: string }) => <button {...props} /> }))
-vi.mock('@chirag127/oriz-shell/ui/card', () => ({ Card: Box, CardContent: Box, CardDescription: Box, CardHeader: Box, CardTitle: Box }))
-vi.mock('@chirag127/oriz-shell/ui/input', () => ({ Input: (props: ComponentProps<'input'>) => <input {...props} /> }))
-vi.mock('@chirag127/oriz-shell/ui/label', () => ({ Label: (props: ComponentProps<'label'>) => <label {...props} /> }))
-vi.mock('@chirag127/oriz-shell/ui/tabs', () => ({
+vi.mock('@chirag127/oriz-ui/alert', () => ({ Alert: Box, AlertDescription: Box }))
+vi.mock('@chirag127/oriz-ui/badge', () => ({ Badge: Box }))
+vi.mock('@chirag127/oriz-ui/button', () => ({ Button: ({ variant, size, ...props }: ComponentProps<'button'> & { variant?: string; size?: string }) => <button {...props} /> }))
+vi.mock('@chirag127/oriz-ui/card', () => ({ Card: Box, CardContent: Box, CardDescription: Box, CardHeader: Box, CardTitle: Box }))
+vi.mock('@chirag127/oriz-ui/input', () => ({ Input: (props: ComponentProps<'input'>) => <input {...props} /> }))
+vi.mock('@chirag127/oriz-ui/label', () => ({ Label: (props: ComponentProps<'label'>) => <label {...props} /> }))
+vi.mock('@chirag127/oriz-ui/tabs', () => ({
   Tabs: ({ value, onValueChange, children }: { value: string; onValueChange: (value: string) => void; children: ReactNode }) => <TabContext.Provider value={{ value, onValueChange }}>{children}</TabContext.Provider>,
   TabsList: Box,
   TabsContent: Box,

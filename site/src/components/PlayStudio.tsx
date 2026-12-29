@@ -1,10 +1,10 @@
-import { Alert, AlertDescription } from '@chirag127/oriz-shell/ui/alert'
-import { Badge } from '@chirag127/oriz-shell/ui/badge'
-import { Button } from '@chirag127/oriz-shell/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card'
-import { Input } from '@chirag127/oriz-shell/ui/input'
-import { Label } from '@chirag127/oriz-shell/ui/label'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-shell/ui/tabs'
+import { Alert, AlertDescription } from '@chirag127/oriz-ui/alert'
+import { Badge } from '@chirag127/oriz-ui/badge'
+import { Button } from '@chirag127/oriz-ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-ui/card'
+import { Input } from '@chirag127/oriz-ui/input'
+import { Label } from '@chirag127/oriz-ui/label'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-ui/tabs'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { STORY_DICE } from '../lib/data'
 import {
@@ -390,11 +390,11 @@ function Die({
       className={`${styles.die3d} ${rolling ? styles.dieRolling : styles.dieSettled} aspect-square bg-background p-0`}
     >
       <CardContent className="grid h-full grid-rows-[auto_1fr_auto] place-items-center gap-0.5 p-2">
-        <span className="text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground">{label}</span>
+        <span className="text-sm font-bold uppercase tracking-widest text-muted-foreground">{label}</span>
         <span className="text-4xl leading-none" aria-hidden="true">
           {glyph}
         </span>
-        {caption && <span className="text-center text-xs font-semibold">{caption}</span>}
+        {caption && <span className="text-center text-sm font-semibold">{caption}</span>}
       </CardContent>
     </Card>
   )

@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css'
-import Base from '@chirag127/oriz-shell/BaseLayout.astro'
-import Footer from '@chirag127/oriz-shell/Footer.astro'
-import Header from '@chirag127/oriz-shell/Header.astro'
-import Sidebar from '@chirag127/oriz-shell/Sidebar.astro'
+import Base from '@chirag127/oriz-astro/BaseLayout.astro'
+import Footer from '@chirag127/oriz-astro/Footer.astro'
+import Header from '@chirag127/oriz-astro/Header.astro'
+import Sidebar from '@chirag127/oriz-astro/Sidebar.astro'
 
 interface Props {
   title?: string
@@ -55,7 +55,7 @@ const nav = [
     <link rel="sitemap" href={`${base}sitemap-index.xml`} />
     <script is:inline src={`${base}registerSW.js`}></script>
   </Fragment>
-  <Header slot="header" name="Oriz Play" homeHref={base} badge="PLAY" section="Play" nav={nav} />
+  <Header slot="header" name="Oriz Play" homeHref={base} nav={nav} />
   <Sidebar slot="sidebar" items={nav} label="Play sections" />
   <slot />
   <Footer
@@ -65,6 +65,15 @@ const nav = [
     sectionTitle="Play"
     links={nav}
     more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-story-dice' }]}
+    home={{ label: 'Oriz home', href: 'https://oriz.in/' }}
+    legal={[
+      { label: 'Privacy policy', href: '/legal/privacy/' },
+      { label: 'Terms of use', href: '/legal/terms/' },
+      { label: 'Cookies', href: '/legal/cookies/' },
+    ]}
+    copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `}
+    license="MIT"
+    sourceHref="https://github.com/chirag127"
     credit="No signup, no upload."
   />
 </Base>
