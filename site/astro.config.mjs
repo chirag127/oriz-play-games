@@ -47,13 +47,14 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}'],
         navigateFallback: '/apps/games/',
-        navigateFallbackDenylist: [/^\/(?!apps\/games\/)/, /\/[^/?]+\.[^/?]+(?:\?|$)/],
+        navigateFallbackAllowlist: [/^\/apps\/games\//],
+        navigateFallbackDenylist: [/^\/(?!apps\/games\/)/, /\/[^/?]+\.[^/?]+(?:\?|$)/, /^\/apps\/games\/(?:api|\.well-known)(?:[/?]|$)/],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/([a-z0-9-]+\.)?pollinations\.ai\/.*/i,
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'ai-pollinations',
+              cacheName: 'oriz-app-games-ai-pollinations',
               networkTimeoutSeconds: 10,
               expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 },
               cacheableResponse: { statuses: [0, 200] },
@@ -63,7 +64,7 @@ export default defineConfig({
             urlPattern: /^https:\/\/([a-z0-9-]+\.)?g4f\.(dev|icu)\/.*/i,
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'ai-g4f',
+              cacheName: 'oriz-app-games-ai-g4f',
               networkTimeoutSeconds: 10,
               expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 },
               cacheableResponse: { statuses: [0, 200] },
