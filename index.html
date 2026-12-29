@@ -8,10 +8,19 @@
 <link rel="canonical" href="https://chirag127.github.io/oriz-story-dice/" />
 <link rel="stylesheet" href="./oriz-design.css" />
 <script>
-  const theme = matchMedia('(prefers-color-scheme: dark)');
-  const applyTheme = () => document.documentElement.classList.toggle('dark', theme.matches);
-  applyTheme();
-  theme.addEventListener('change', applyTheme);
+    const theme = matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = () => {
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
+    applyTheme();
+    theme.addEventListener('change', applyTheme);
+    addEventListener('storage', (event) => {
+      if (event.key === 'theme' || event.key === null) applyTheme();
+    });
 </script>
 <style>
   *{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
@@ -43,9 +52,9 @@
     <h1>oriz Play</h1>
     <p class="lede">Creative-play studio — story dice, prompt roller, would-you-rather, this-or-that, with optional AI-expand. This is the project info page, not the app itself.</p>
     <div class="btns">
-      <a class="btn primary" href="https://play.oriz.in">Open the live app &rarr;</a>
+      <a class="btn primary" href="https://oriz.in/apps/games/">Open the live app &rarr;</a>
       <a class="btn" href="https://github.com/chirag127/oriz-story-dice">Source on GitHub</a>
-      <a class="btn" href="https://play.oriz.in/llms.txt">llms.txt</a>
+      <a class="btn" href="https://oriz.in/apps/games/llms.txt">llms.txt</a>
     </div>
   </header>
 
@@ -74,7 +83,7 @@
   <p class="note">100% client-side. Every roll happens in your browser; nothing is uploaded and there is no account. AI expansion is optional polish through a keyless gateway — if it is down, the dice still roll.</p>
 
   <footer>
-    <p>Live app: <a href="https://play.oriz.in">play.oriz.in</a> &middot; Source: <a href="https://github.com/chirag127/oriz-story-dice">chirag127/oriz-story-dice</a> &middot; <a href="https://play.oriz.in/llms.txt">llms.txt</a> &middot; <a href="https://oriz.in">more oriz.in tools</a></p>
+    <p>Live app: <a href="https://oriz.in/apps/games/">oriz.in/apps/games/</a> &middot; Source: <a href="https://github.com/chirag127/oriz-story-dice">chirag127/oriz-story-dice</a> &middot; <a href="https://oriz.in/apps/games/llms.txt">llms.txt</a> &middot; <a href="https://oriz.in">more oriz.in tools</a></p>
     <p>MIT &copy; 2026 Chirag Singhal</p>
   </footer>
 </main>
