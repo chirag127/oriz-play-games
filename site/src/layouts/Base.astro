@@ -13,7 +13,8 @@ const {
   title = 'Story Dice — free story-idea generator, writing prompts, no signup',
   description = 'Free story dice + writing-prompt generator: roll characters, settings & objects, spin one-line prompts, would-you-rather and this-or-that. AI-expandable, 100% in your browser, no upload, no signup.',
 } = Astro.props
-const ogImage = new URL('/screenshots/desktop.png', Astro.site).toString()
+const base = import.meta.env.BASE_URL
+const ogImage = new URL(`${base}screenshots/desktop.png`, Astro.site).toString()
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -21,7 +22,7 @@ const jsonLd = [
     name: 'oriz Story Dice',
     applicationCategory: 'EntertainmentApplication',
     operatingSystem: 'Web',
-    url: 'https://play.oriz.in/',
+    url: 'https://oriz.in/apps/games/',
     description,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     featureList: [
@@ -36,25 +37,25 @@ const jsonLd = [
   },
 ]
 const nav = [
-  { label: 'Play', href: '/#play' },
-  { label: 'Prompt pack', href: '/#pack' },
-  { label: 'About', href: '/#about' },
+  { label: 'Play', href: `${base}#play` },
+  { label: 'Prompt pack', href: `${base}#pack` },
+  { label: 'About', href: `${base}#about` },
 ]
 ---
-<Base title={title} description={description} siteName="Oriz Play" siteUrl="https://play.oriz.in" jsonLd={jsonLd}>
+<Base title={title} description={description} siteName="Oriz Play" siteUrl="https://oriz.in/apps/games/" jsonLd={jsonLd}>
   <Fragment slot="head">
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta property="og:image" content={ogImage} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <script is:inline src="/registerSW.js"></script>
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <link rel="apple-touch-icon" href={`${base}icons/icon-192.png`} />
+    <link rel="sitemap" href={`${base}sitemap-index.xml`} />
+    <script is:inline src={`${base}registerSW.js`}></script>
   </Fragment>
-  <Header slot="header" name="Oriz Play" homeHref="/" badge="PLAY" section="Play" nav={nav} />
+  <Header slot="header" name="Oriz Play" homeHref={base} badge="PLAY" section="Play" nav={nav} />
   <Sidebar slot="sidebar" items={nav} label="Play sections" />
   <slot />
   <Footer

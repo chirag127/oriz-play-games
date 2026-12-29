@@ -1,4 +1,3 @@
-import { complete } from '@chirag127/oz-ai'
 import type { Roll } from './roll'
 import { rollToText } from './roll'
 
@@ -17,7 +16,12 @@ export async function expandRoll(r: Roll, signal?: AbortSignal): Promise<string>
       : r.mode === 'tot'
         ? `Write a story opening sparked by this contrast: ${ingredients}`
         : `Fuse these ingredients into one story opening: ${ingredients}`
-  const text = await complete(framing, { system: SEED_SYSTEM, signal })
+  // Load AI only after the user asks to expand a roll or generate a pack.
+  const { createAiClient } = await import('@chirag127/oriz-ai')
+  const text = await createAiClient().chat({
+    messages: [{ role: 'system', content: SEED_SYSTEM }, { role: 'user', content: framing }],
+    signal,
+  }).text
   return text.trim()
 }
 
@@ -25,7 +29,12 @@ export async function expandRoll(r: Roll, signal?: AbortSignal): Promise<string>
 export async function generatePack(theme: string, signal?: AbortSignal): Promise<string[]> {
   const t = theme.trim()
   const ask = t ? `Theme: ${t}. Write 5 prompts.` : 'Write 5 wildly varied prompts.'
-  const text = await complete(ask, { system: PACK_SYSTEM, signal })
+  // Load AI only after the user asks to expand a roll or generate a pack.
+  const { createAiClient } = await import('@chirag127/oriz-ai')
+  const text = await createAiClient().chat({
+    messages: [{ role: 'system', content: PACK_SYSTEM }, { role: 'user', content: ask }],
+    signal,
+  }).text
   return text
     .split('\n')
     .map((l) => l.replace(/^\s*[-*\d.)\s]+/, '').trim())

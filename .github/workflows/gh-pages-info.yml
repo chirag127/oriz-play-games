@@ -46,7 +46,7 @@ jobs:
           page = InfoPage()
           page.feed(Path('gh-info/index.html').read_text(encoding='utf-8'))
           assert {'html', 'head', 'title', 'body', 'header'} <= page.tags
-          assert 'https://play.oriz.in' in page.links
+          assert 'https://oriz.in/apps/games/' in page.links
           print('Static info page structure and live-app link validated')
           PY
 

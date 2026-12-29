@@ -1,6 +1,6 @@
 # oriz Play — full content
 
-> Creative-play studio that runs entirely in your browser. 100% client-side — no upload, no signup, no tracking. Live at https://play.oriz.in
+> Creative-play studio that runs entirely in your browser. 100% client-side — no upload, no signup, no tracking. Live at https://oriz.in/apps/games/
 
 ## What it is
 
@@ -25,7 +25,7 @@ Impossible dilemmas presented as either/or choices to spark a story (for example
 Quickfire either/or picks (Mountains or Ocean, Sunrise or Sunset, Coffee or Tea, and more).
 
 ### Expand with AI
-Fuse any roll into one evocative story opening (a 60-110 word paragraph) via @chirag127/oz-ai, a keyless g4f multi-provider client with automatic failover. Optional polish, not required for play.
+Fuse any roll into one evocative story opening (a 60-110 word paragraph) via @chirag127/oriz-ai, using its default provider chain with automatic failover. Optional polish, not required for play.
 
 ### Fresh prompt pack
 Generate five brand-new one-line writing prompts on any theme you type (AI, optional).
@@ -38,7 +38,7 @@ Keyboard-accessible, reduced-motion aware, WCAG-AA contrast. Zero heavy dependen
 
 ## How to use
 
-1. Open https://play.oriz.in in any modern browser.
+1. Open https://oriz.in/apps/games/ in any modern browser.
 2. Choose a mode: Story Dice, Prompt Roller, Would You Rather, or This or That.
 3. For Story Dice, set the number of dice (1-9) and the categories, then hit Roll.
 4. Read the rolled ingredients, prompt, or dilemma.
@@ -54,11 +54,11 @@ Keyboard-accessible, reduced-motion aware, WCAG-AA contrast. Zero heavy dependen
 ## Tech
 
 - Astro (static output), client-only React 19 islands, Tailwind CSS v4 (@tailwindcss/vite).
-- AI via @chirag127/oz-ai — a g4f multi-provider browser client, keyless, with automatic failover.
+- AI via @chirag127/oriz-ai — a browser client with a default provider chain and automatic failover, no API key required.
 - Randomness via Web Crypto with a Math.random fallback.
 - Share codec via lz-string (compressed URL fragment).
 - Installable PWA (offline shell + runtime caching).
-- Shared atomic @chirag127/* packages (oz-ai, oz-file, oz-tokens-base, oz-chrome) for mechanism only; the visual theme is bespoke to this site.
+- Shared atomic @chirag127/* packages (oriz-ai, oz-file, oz-tokens-base, oz-chrome) for mechanism only; the visual theme is bespoke to this site.
 
 ## FAQ
 
@@ -76,7 +76,7 @@ How does sharing work? A share link encodes only the roll in the URL fragment (#
 
 ## Links
 
-- Live app: https://play.oriz.in
+- Live app: https://oriz.in/apps/games/
 - Info page: https://chirag127.github.io/oriz-story-dice/
 - Source: https://github.com/chirag127/oriz-story-dice
 - More oriz.in tools: https://oriz.in

@@ -14,10 +14,10 @@ Writer's block and dead-air moments (parties, classrooms, road trips) both need 
 
 ## Links
 
-- **Live app:** https://play.oriz.in
+- **Live app:** https://oriz.in/apps/games/
 - **Info / landing page:** https://chirag127.github.io/oriz-story-dice/
 - **Repo:** https://github.com/chirag127/oriz-story-dice
-- **llms.txt:** https://play.oriz.in/llms.txt
+- **llms.txt:** https://oriz.in/apps/games/llms.txt
 
 ⭐ If this is useful, please **star the repo** — it helps others find it.
 

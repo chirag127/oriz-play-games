@@ -6,7 +6,8 @@ import tailwindcss from '@tailwindcss/vite'
 import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro'
 
 export default defineConfig({
-  site: 'https://play.oriz.in',
+  site: 'https://oriz.in',
+  base: '/apps/games/',
   output: 'static',
   trailingSlash: 'always',
   integrations: [
@@ -19,9 +20,9 @@ export default defineConfig({
       manifest: {
         name: 'oriz Play',
         short_name: 'Play',
-        id: '/',
-        start_url: '/',
-        scope: '/',
+        id: '/apps/games/',
+        start_url: '/apps/games/',
+        scope: '/apps/games/',
         display: 'standalone',
         orientation: 'any',
         lang: 'en',
@@ -31,21 +32,22 @@ export default defineConfig({
         background_color: '#163f2b',
         theme_color: '#c9a24b',
         icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-256.png', sizes: '256x256', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-384.png', sizes: '384x384', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-          { src: '/icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+          { src: '/apps/games/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/apps/games/icons/icon-256.png', sizes: '256x256', type: 'image/png', purpose: 'any' },
+          { src: '/apps/games/icons/icon-384.png', sizes: '384x384', type: 'image/png', purpose: 'any' },
+          { src: '/apps/games/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/apps/games/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/apps/games/icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
         screenshots: [
-          { src: '/screenshots/desktop.png', sizes: '1280x800', type: 'image/png', form_factor: 'wide', label: 'oriz Play — desktop' },
-          { src: '/screenshots/mobile.png', sizes: '390x844', type: 'image/png', label: 'oriz Play — mobile' },
+          { src: '/apps/games/screenshots/desktop.png', sizes: '1280x800', type: 'image/png', form_factor: 'wide', label: 'oriz Play — desktop' },
+          { src: '/apps/games/screenshots/mobile.png', sizes: '390x844', type: 'image/png', label: 'oriz Play — mobile' },
         ],
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}'],
-        navigateFallback: '/',
+        navigateFallback: '/apps/games/',
+        navigateFallbackDenylist: [/^\/(?!apps\/games\/)/, /\/[^/?]+\.[^/?]+(?:\?|$)/],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/([a-z0-9-]+\.)?pollinations\.ai\/.*/i,

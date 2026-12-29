@@ -4,18 +4,18 @@
 
 ## App
 
-- [Live app](https://play.oriz.in): the creative-play studio — roll, spin, choose, expand with AI, share by link, all in-browser.
-- [llms-full.txt](https://play.oriz.in/llms-full.txt): full plain-text content of the site for LLM ingestion.
+- [Live app](https://oriz.in/apps/games/): the creative-play studio — roll, spin, choose, expand with AI, share by link, all in-browser.
+- [llms-full.txt](https://oriz.in/apps/games/llms-full.txt): full plain-text content of the site for LLM ingestion.
 
 ## Features
 
-- [Story Dice](https://play.oriz.in): roll 1-9 categorized dice (Character, Setting, Object, Goal, Obstacle, Mood, Twist, Sense, Wildcard) into scene ingredients.
-- [Prompt Roller](https://play.oriz.in): recombine fragments into a single-line writing prompt.
-- [Would You Rather](https://play.oriz.in): impossible dilemmas to spark a story.
-- [This or That](https://play.oriz.in): quickfire either/or picks.
-- [Expand with AI](https://play.oriz.in): fuse any roll into a vivid story opening via keyless g4f multi-provider AI.
-- [Fresh prompt pack](https://play.oriz.in): generate five brand-new prompts on any theme.
-- [Share by link](https://play.oriz.in): copy the result or a compressed permalink that rebuilds the exact roll.
+- [Story Dice](https://oriz.in/apps/games/): roll 1-9 categorized dice (Character, Setting, Object, Goal, Obstacle, Mood, Twist, Sense, Wildcard) into scene ingredients.
+- [Prompt Roller](https://oriz.in/apps/games/): recombine fragments into a single-line writing prompt.
+- [Would You Rather](https://oriz.in/apps/games/): impossible dilemmas to spark a story.
+- [This or That](https://oriz.in/apps/games/): quickfire either/or picks.
+- [Expand with AI](https://oriz.in/apps/games/): fuse any roll into a vivid story opening via keyless g4f multi-provider AI.
+- [Fresh prompt pack](https://oriz.in/apps/games/): generate five brand-new prompts on any theme.
+- [Share by link](https://oriz.in/apps/games/): copy the result or a compressed permalink that rebuilds the exact roll.
 
 ## About
 
