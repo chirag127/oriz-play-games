@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>About oriz Play — creative-play studio</title>
-<meta name="description" content="About oriz Play: a free, 100% client-side creative-play studio — story dice, prompt roller, would-you-rather, this-or-that, AI-expandable and shareable by link." />
+<meta name="description" content="About oriz Play: local story dice and prompts, with optional AI that sends input to external providers." />
 <link rel="canonical" href="https://chirag127.github.io/oriz-story-dice/" />
 <link rel="stylesheet" href="./oriz-design.css" />
 <script>
@@ -12,7 +12,7 @@
     const applyTheme = () => {
       let choice;
       try { choice = localStorage.getItem('theme'); } catch {}
-      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      const dark = choice === 'dark' || (choice === 'system' && theme.matches);
       document.documentElement.classList.toggle('dark', dark);
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
     };
@@ -59,7 +59,7 @@
   </header>
 
   <h2>What it is</h2>
-  <p>oriz Play is a free creative-play studio that runs entirely in your browser. Roll story dice, spin writing prompts, and play would-you-rather / this-or-that — then optionally expand any roll into a vivid story opening with AI, and share the result by link.</p>
+  <p>oriz Play is a free creative-play studio. Roll story dice, spin writing prompts, and play would-you-rather / this-or-that locally; optional AI sends your roll or theme to external providers.</p>
 
   <h2>Key features</h2>
   <ul>
@@ -77,10 +77,10 @@
     <li>Client-only <strong>Astro</strong> (static) + React 19 islands + Tailwind v4.</li>
     <li><strong>g4f AI</strong> via <code>@chirag127/oz-ai</code> — keyless multi-provider, automatic failover.</li>
     <li><strong>PWA-installable</strong> — offline app shell.</li>
-    <li><strong>100% in-browser</strong> — no upload, no signup, no tracking.</li>
+    <li><strong>Local play</strong> — optional AI sends input to external providers.</li>
   </ul>
 
-  <p class="note">100% client-side. Every roll happens in your browser; nothing is uploaded and there is no account. AI expansion is optional polish through a keyless gateway — if it is down, the dice still roll.</p>
+  <p class="note">Rolls run locally. Optional AI sends your roll or theme to external providers and may retry with another provider. Providers may log inputs; avoid confidential or personal information. No account is required.</p>
 
   <footer>
     <p>Live app: <a href="https://oriz.in/apps/games/">oriz.in/apps/games/</a> &middot; Source: <a href="https://github.com/chirag127/oriz-story-dice">chirag127/oriz-story-dice</a> &middot; <a href="https://oriz.in/apps/games/llms.txt">llms.txt</a> &middot; <a href="https://oriz.in">more oriz.in tools</a></p>
