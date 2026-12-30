@@ -1,0 +1,1 @@
+`serviceWorker`in navigator&&navigator.serviceWorker.register(`/apps/games/sw.js`,{scope:`/apps/games/`,type:`classic`,updateViaCache:`imports`});

@@ -1,0 +1,24 @@
+# oriz Play
+
+> Creative-play studio: rolls and prompts run locally. Optional AI sends your roll or theme to external providers and may retry with another provider; providers may log inputs. Avoid confidential or personal information. No signup.
+
+## App
+
+- [Live app](https://oriz.in/apps/games/): the creative-play studio — roll, spin, choose, expand with AI, share by link, all in-browser.
+- [llms-full.txt](https://oriz.in/apps/games/llms-full.txt): full plain-text content of the site for LLM ingestion.
+
+## Features
+
+- [Story Dice](https://oriz.in/apps/games/): roll 1-9 categorized dice (Character, Setting, Object, Goal, Obstacle, Mood, Twist, Sense, Wildcard) into scene ingredients.
+- [Prompt Roller](https://oriz.in/apps/games/): recombine fragments into a single-line writing prompt.
+- [Would You Rather](https://oriz.in/apps/games/): impossible dilemmas to spark a story.
+- [This or That](https://oriz.in/apps/games/): quickfire either/or picks.
+- [Expand with AI](https://oriz.in/apps/games/): fuse any roll into a vivid story opening via keyless g4f multi-provider AI.
+- [Fresh prompt pack](https://oriz.in/apps/games/): generate five brand-new prompts on any theme.
+- [Share by link](https://oriz.in/apps/games/): copy the result or a compressed permalink that rebuilds the exact roll.
+
+## About
+
+- [Info page](https://chirag127.github.io/oriz-story-dice/): what oriz Play is, how it works, tech stack.
+- [Source](https://github.com/chirag127/oriz-story-dice): MIT-licensed source on GitHub.
+- [More oriz.in tools](https://oriz.in): the rest of the free oriz.in tool suite.

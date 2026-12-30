@@ -1,0 +1,84 @@
+# oriz Play — full content
+
+> Creative-play studio with local rolls and prompts. Optional AI sends your roll or theme to external providers and may retry with another provider; providers may log inputs. Avoid confidential or personal information. Live at https://oriz.in/apps/games/
+
+## What it is
+
+oriz Play is a free creative-play studio. Roll story dice, spin a writing-prompt roller, and play would-you-rather and this-or-that locally; optionally send a roll or theme to external AI providers, or share the result by link. AI may retry with another provider, and providers may log inputs. Avoid confidential or personal information. If AI is unavailable, the dice still roll.
+
+## Hero
+
+Roll a story into being. Story dice, prompt rollers, would-you-rather and this-or-that — spun in your browser, expandable by AI, shareable by link.
+
+## Features
+
+### Story Dice
+Roll 1 to 9 categorized dice — Character, Setting, Object, Goal, Obstacle, Mood, Twist, Sense, Wildcard. Each die shows one face per roll, rendered as physical 3D-ish CSS dice with a tumble-and-settle animation. The faces combine into ingredients for a scene (for example: a weary knight, a storm-battered lighthouse, a key with no lock).
+
+### Prompt Roller
+Recombines opener, subject and turn fragments into a single-line writing prompt (for example: "Write about the last lighthouse keeper on Earth until a letter arrives.").
+
+### Would You Rather
+Impossible dilemmas presented as either/or choices to spark a story (for example: relive the same great day forever, or live every day new but forget it by night).
+
+### This or That
+Quickfire either/or picks (Mountains or Ocean, Sunrise or Sunset, Coffee or Tea, and more).
+
+### Expand with AI
+Fuse any roll into one evocative story opening (a 60-110 word paragraph) via @chirag127/oriz-ai, using its default provider chain with automatic failover. Optional polish, not required for play.
+
+### Fresh prompt pack
+Generate five brand-new one-line writing prompts on any theme you type (AI, optional).
+
+### Share by link
+Copy the result text, or a compressed permalink (#r=... encoded with LZ-string) that reconstructs the exact roll on open. Recent rolls are kept in a local history.
+
+### Accessible + fast
+Keyboard-accessible, reduced-motion aware, WCAG-AA contrast. Zero heavy dependencies; AI libraries load only when you trigger an AI feature.
+
+## How to use
+
+1. Open https://oriz.in/apps/games/ in any modern browser.
+2. Choose a mode: Story Dice, Prompt Roller, Would You Rather, or This or That.
+3. For Story Dice, set the number of dice (1-9) and the categories, then hit Roll.
+4. Read the rolled ingredients, prompt, or dilemma.
+5. Optionally hit "Expand with AI" to fuse the roll into a story opening.
+6. Optionally generate a "Fresh prompt pack" of five prompts on any theme.
+7. Copy the result text or share a compressed permalink that rebuilds the exact roll.
+8. Browse your recent rolls from the local history.
+
+## Privacy
+
+Rolls happen locally using Web Crypto randomness (with a Math.random fallback), and recent history stays on your device. A shared link encodes the roll in its URL fragment. Optional AI sends the roll or theme to external providers and may retry with another provider. Providers may log inputs; avoid confidential or personal information.
+
+## Tech
+
+- Astro (static output), client-only React 19 islands, Tailwind CSS v4 (@tailwindcss/vite).
+- AI via @chirag127/oriz-ai — a browser client with a default provider chain and automatic failover, no API key required.
+- Randomness via Web Crypto with a Math.random fallback.
+- Share codec via lz-string (compressed URL fragment).
+- Installable PWA (offline shell + runtime caching).
+- Shared atomic @chirag127/* packages (oriz-ai, oz-file, oz-tokens-base, oz-chrome) for mechanism only; the visual theme is bespoke to this site.
+
+## FAQ
+
+Is it free? Yes, completely free. No signup, no API key, no card.
+
+Do you store my rolls? Rolls happen locally and history stays on your device. Optional AI sends the roll or theme to external providers, which may log inputs.
+
+Do I need an account? No. There is no auth on this free tool.
+
+Do I need AI to play? No. Dice, prompts, would-you-rather and this-or-that all work with no network. AI expansion is optional polish.
+
+Can I use it offline? The app shell is a PWA and installs/caches offline. AI expansion needs a network connection to reach a provider.
+
+How does sharing work? A share link encodes the roll in the URL fragment (#r=... via LZ-string). Opening it rebuilds the roll locally.
+
+## Links
+
+- Live app: https://oriz.in/apps/games/
+- Info page: https://chirag127.github.io/oriz-story-dice/
+- Source: https://github.com/chirag127/oriz-story-dice
+- More oriz.in tools: https://oriz.in
+
+MIT © 2026 Chirag Singhal

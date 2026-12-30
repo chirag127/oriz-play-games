@@ -1,10 +1,10 @@
 # oriz Play — full content
 
-> Creative-play studio that runs entirely in your browser. 100% client-side — no upload, no signup, no tracking. Live at https://oriz.in/apps/games/
+> Creative-play studio with local rolls and prompts. Optional AI sends your roll or theme to external providers and may retry with another provider; providers may log inputs. Avoid confidential or personal information. Live at https://oriz.in/apps/games/
 
 ## What it is
 
-oriz Play is a free creative-play studio that runs entirely in your web browser. Roll story dice, spin a writing-prompt roller, and play would-you-rather and this-or-that — then expand any roll into a vivid story opening with optional AI, and share the result by link. There is no backend, no account, and no API key. Every roll happens locally via Web Crypto randomness; the only network calls are the optional AI completions you trigger, routed through keyless g4f multi-provider gateways. If AI is down, the dice still roll.
+oriz Play is a free creative-play studio. Roll story dice, spin a writing-prompt roller, and play would-you-rather and this-or-that locally; optionally send a roll or theme to external AI providers, or share the result by link. AI may retry with another provider, and providers may log inputs. Avoid confidential or personal information. If AI is unavailable, the dice still roll.
 
 ## Hero
 
@@ -49,7 +49,7 @@ Keyboard-accessible, reduced-motion aware, WCAG-AA contrast. Zero heavy dependen
 
 ## Privacy
 
-100% client-side. No backend, no accounts, no telemetry. Every roll happens in your browser using Web Crypto randomness (with a Math.random fallback). Shared links encode only the roll in the URL fragment — never sent to any server. The only network calls are the optional AI completions you initiate, routed through g4f providers. History stays on your device.
+Rolls happen locally using Web Crypto randomness (with a Math.random fallback), and recent history stays on your device. A shared link encodes the roll in its URL fragment. Optional AI sends the roll or theme to external providers and may retry with another provider. Providers may log inputs; avoid confidential or personal information.
 
 ## Tech
 
@@ -64,7 +64,7 @@ Keyboard-accessible, reduced-motion aware, WCAG-AA contrast. Zero heavy dependen
 
 Is it free? Yes, completely free. No signup, no API key, no card.
 
-Do you store my rolls? No. Rolls happen in your browser and history stays on your device. Nothing is uploaded.
+Do you store my rolls? Rolls happen locally and history stays on your device. Optional AI sends the roll or theme to external providers, which may log inputs.
 
 Do I need an account? No. There is no auth on this free tool.
 
@@ -72,7 +72,7 @@ Do I need AI to play? No. Dice, prompts, would-you-rather and this-or-that all w
 
 Can I use it offline? The app shell is a PWA and installs/caches offline. AI expansion needs a network connection to reach a provider.
 
-How does sharing work? A share link encodes only the roll in the URL fragment (#r=... via LZ-string). Opening it rebuilds the exact roll locally; nothing is sent to a server.
+How does sharing work? A share link encodes the roll in the URL fragment (#r=... via LZ-string). Opening it rebuilds the roll locally.
 
 ## Links
 

@@ -11,7 +11,7 @@ interface Props {
 }
 const {
   title = 'Story Dice — free story-idea generator, writing prompts, no signup',
-  description = 'Free story dice + writing-prompt generator: roll characters, settings & objects, spin one-line prompts, would-you-rather and this-or-that. AI-expandable, 100% in your browser, no upload, no signup.',
+  description = 'Free story dice and writing prompts run locally. Optional AI sends your roll or theme to external providers; no signup.',
 } = Astro.props
 const base = import.meta.env.BASE_URL
 const ogImage = new URL(`${base}screenshots/desktop.png`, Astro.site).toString()
@@ -64,7 +64,7 @@ const nav = [
     blurb="Story dice, writing prompts, would-you-rather and this-or-that. Free, in your browser."
     sectionTitle="Play"
     links={nav}
-    more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-story-dice' }]}
+    more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-story-dice' }, { label: 'Third-party notices', href: `${base}THIRD-PARTY-NOTICES.txt` }]}
     home={{ label: 'Oriz home', href: 'https://oriz.in/' }}
     legal={[
       { label: 'Privacy policy', href: '/legal/privacy/' },
@@ -74,6 +74,6 @@ const nav = [
     copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `}
     license="MIT"
     sourceHref="https://github.com/chirag127"
-    credit="No signup, no upload."
+    credit="Local play; optional AI sends input to providers."
   />
 </Base>

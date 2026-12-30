@@ -27,7 +27,7 @@ export default defineConfig({
         orientation: 'any',
         lang: 'en',
         dir: 'ltr',
-        description: 'Roll story dice, spin writing prompts, would-you-rather and this-or-that. AI-expandable, 100% client-side.',
+        description: 'Roll story dice and writing prompts locally. Optional AI sends input to external providers.',
         categories: ['entertainment'],
         background_color: '#163f2b',
         theme_color: '#c9a24b',
@@ -45,32 +45,10 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}', 'THIRD-PARTY-NOTICES.txt'],
         navigateFallback: '/apps/games/',
         navigateFallbackAllowlist: [/^\/apps\/games\//],
         navigateFallbackDenylist: [/^\/(?!apps\/games\/)/, /\/[^/?]+\.[^/?]+(?:\?|$)/, /^\/apps\/games\/(?:api|\.well-known)(?:[/?]|$)/],
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/([a-z0-9-]+\.)?pollinations\.ai\/.*/i,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'oriz-app-games-ai-pollinations',
-              networkTimeoutSeconds: 10,
-              expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-          {
-            urlPattern: /^https:\/\/([a-z0-9-]+\.)?g4f\.(dev|icu)\/.*/i,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'oriz-app-games-ai-g4f',
-              networkTimeoutSeconds: 10,
-              expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-        ],
       },
       devOptions: { enabled: false },
     }),

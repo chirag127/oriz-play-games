@@ -1,6 +1,6 @@
 # oriz Play
 
-> Creative-play studio that runs entirely in your browser: roll story dice, spin a writing-prompt roller, play would-you-rather and this-or-that, then expand any roll into a story seed with AI and share it by link. 100% client-side — no upload, no signup, no tracking.
+> Creative-play studio: rolls and prompts run locally. Optional AI sends your roll or theme to external providers and may retry with another provider; providers may log inputs. Avoid confidential or personal information. No signup.
 
 ## App
 

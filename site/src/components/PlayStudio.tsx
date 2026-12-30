@@ -286,6 +286,13 @@ export default function PlayStudio() {
                 )}
               </div>
 
+              {current && (
+                <p className="mt-3 text-sm text-muted-foreground">
+                  AI expansion sends this roll to external providers and may retry with another provider.
+                  Providers may log inputs; avoid confidential or personal information.
+                </p>
+              )}
+
               {ai.status === 'thinking' && (
                 <Alert role="status" className="mt-4">
                   <AlertDescription className="flex items-center justify-center gap-2">
@@ -325,6 +332,10 @@ export default function PlayStudio() {
           <CardDescription>Generate five brand-new prompts on any theme (AI, optional).</CardDescription>
         </CardHeader>
         <CardContent>
+          <p className="mb-3 text-sm text-muted-foreground">
+            Generating a pack sends your theme to external providers and may retry with another provider.
+            Providers may log inputs; avoid confidential or personal information.
+          </p>
           <PackForm status={pack.status} onGenerate={makePack} />
           {pack.status === 'thinking' && (
             <Alert role="status">
